@@ -1,0 +1,45 @@
+services:
+  mysql:
+    image: mysql:5.5
+    platform: linux/amd64
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: valdemarin
+      MYSQL_USER: valdemarin
+      MYSQL_PASSWORD: valdemarin
+    ports:
+      - "3636:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
+    command: --character-set-server=utf8 --collation-server=utf8_unicode_ci
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    ports:
+      - "8686:80"
+    volumes:
+      - .:/var/www/html
+      # Mount Docker-specific parameters over the developer's local file
+      - ./docker/parameters.yml:/var/www/html/app/config/parameters.yml:ro
+      - vendor_data:/var/www/html/vendor
+      - symfony_cache:/var/www/html/app/cache
+      - symfony_logs:/var/www/html/app/logs
+    environment:
+      SYMFONY_ENV: dev
+      SYMFONY_DEBUG: 1
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  vendor_data:
+  symfony_cache:
+  symfony_logs:

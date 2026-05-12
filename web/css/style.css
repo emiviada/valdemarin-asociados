@@ -345,7 +345,7 @@ textarea { height:130px; width:100% !important; }
 .navbar-brand span { font-family:Open Sans; color:#81be32; }
 .navbar-brand img { margin-right:15px; padding-bottom:3px; }
 
-.nav.navbar-nav { float:right; }
+.nav.navbar-nav { float:right; margin-top: 16px; }
 
 .nav.navbar-nav li a {
 	font-family:Proxima Nova Reg;

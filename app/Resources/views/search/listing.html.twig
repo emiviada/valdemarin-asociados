@@ -28,7 +28,8 @@
 				                            <div class="col-lg-5 col-md-5 col-sm-5">
 				                            	<a href="{{ path(view_detail_route, {'slug': item.slug}) }}" class="propertyImgLink">
 				                            		{% if item.images|first|length %}
-						                        		<img class="propertyImg" src="{{ asset(item.images|first) }}" alt="{{ title }}" />
+				                            			{% set img = item.images|first %}
+						                        		<img class="propertyImg" src="{{ asset(img.getWebPath()) }}" alt="{{ title }}" />
 					                        		{% else %}
 						                        		<img class="propertyImgRow" src="http://placehold.it/768x507" alt="" />
 					                        		{% endif %}

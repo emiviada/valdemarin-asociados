@@ -44,3 +44,8 @@ services:
             - { name: doctrine.event_subscriber, connection: default }
         calls:
             - [ setAnnotationReader, [ @annotation_reader ] ]
+
+    # Make SonataUserBundle SecurityRolesType class public
+    sonata.user.form.type.security_roles:
+        class: Sonata\UserBundle\Form\Type\SecurityRolesType
+        public: true
