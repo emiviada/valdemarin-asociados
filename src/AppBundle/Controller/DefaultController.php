@@ -5,6 +5,7 @@ namespace AppBundle\Controller;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\Request;
+use AppBundle\Entity\Building;
 use AppBundle\Form\Type\BuildingSearcherType;
 use AppBundle\Form\Type\AuctionSearcherType;
 use AppBundle\Form\Type\ContactType;
@@ -22,8 +23,7 @@ class DefaultController extends Controller
     public function indexAction()
     {
         // Get featured properties
-        $em = $this->getDoctrine()->getManager();
-		$featured = $em->getRepository('AppBundle:Building')->getFeatured();
+        $featured = $this->getDoctrine()->getRepository(Building::class)->getFeatured();
 
 		// Searcher forms
 		$buildingSearcherForm = $this->createForm(new BuildingSearcherType());

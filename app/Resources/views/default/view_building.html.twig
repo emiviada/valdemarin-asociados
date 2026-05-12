@@ -21,14 +21,14 @@
 		                <div class="gallery">
 		                    <ul class="bxslider2">
 		                      	{% for image in building.images %}
-		                      		<li><img src="{{ asset(image) }}" alt="Inmueble" /></li>
+		                      		<li><img src="{{ asset(image.getWebPath()) }}" alt="Inmueble" /></li>
 	                      		{% endfor %}
 		                    </ul>
 
 		                    <div id="bx-pager">
 		                      	{% for image in building.images %}
 		                      		<a class="thumbnail" data-slide-index="{{ loop.index0 }}" href="">
-		                      			<img src="{{ asset(image) }}" alt="Inmueble" />
+		                      			<img src="{{ asset(image.getWebPath()) }}" alt="Inmueble" />
 		                      		</a>
 	                      		{% endfor %}
 		                    </div>
